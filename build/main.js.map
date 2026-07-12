@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../src/main.ts"],
+  "sourcesContent": ["/*\r\n * Created with @iobroker/create-adapter v1.16.0\r\n */\r\n\r\n// The adapter-core module gives you access to the core ioBroker functions\r\n// you need to create an adapter\r\nimport * as utils from \"@iobroker/adapter-core\";\r\nimport { Klf200 } from \"./klf200Adapter\";\r\n\r\nif (require.main !== module) {\r\n\t// Export the constructor in compact mode\r\n\tmodule.exports = (options: Partial<utils.AdapterOptions> | undefined) => new Klf200(options);\r\n} else {\r\n\t// otherwise start the instance directly\r\n\t(() => new Klf200())();\r\n}\r\n"],
+  "mappings": ";AAOA,2BAAuB;AAEvB,IAAI,QAAQ,SAAS,QAAQ;AAE5B,SAAO,UAAU,CAAC,YAAuD,IAAI,4BAAO,OAAO;AAC5F,OAAO;AAEN,GAAC,MAAM,IAAI,4BAAO,GAAG;AACtB;",
+  "names": []
+}

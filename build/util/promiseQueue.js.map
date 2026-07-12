@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/util/promiseQueue.ts"],
+  "sourcesContent": ["\"use strict\";\n\nexport type AsyncFunction<T> = () => Promise<T | void>;\n\nexport class PromiseQueue<T> {\n\tprivate _nextPromise: Promise<T | void> = Promise.resolve();\n\n\tpublic push(asyncFunction: AsyncFunction<T>): this {\n\t\t// deepcode ignore PromiseNotCaughtGeneral: Functions will be called subsequently, no matter if there are rejections in-between.\n\t\tthis._nextPromise = this._nextPromise.then(asyncFunction, asyncFunction);\n\n\t\treturn this;\n\t}\n\n\tpublic async waitAsync(): Promise<T | void> {\n\t\tawait this._nextPromise;\n\t}\n}\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAIO,MAAM,aAAgB;AAAA,EACpB,eAAkC,QAAQ,QAAQ;AAAA,EAEnD,KAAK,eAAuC;AAElD,SAAK,eAAe,KAAK,aAAa,KAAK,eAAe,aAAa;AAEvE,WAAO;AAAA,EACR;AAAA,EAEA,MAAa,YAA+B;AAC3C,UAAM,KAAK;AAAA,EACZ;AACD;",
+  "names": []
+}

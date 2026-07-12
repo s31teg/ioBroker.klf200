@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/util/stateHelper.ts"],
+  "sourcesContent": ["\"use strict\";\n\nexport class StateHelper {\n\tstatic async createAndSetStateAsync(\n\t\tadapter: ioBroker.Adapter,\n\t\tstateID: string,\n\t\tcommon: ioBroker.StateCommon,\n\t\tnative: Record<string, any>,\n\t\tvalue: string | number | boolean | ioBroker.State | ioBroker.SettableState | null,\n\t): Promise<void> {\n\t\tawait adapter.extendObject(stateID, {\n\t\t\ttype: \"state\",\n\t\t\tcommon: common,\n\t\t\tnative: native,\n\t\t});\n\t\tawait adapter.setState(stateID, value, true);\n\t}\n}\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAEO,MAAM,YAAY;AAAA,EACxB,aAAa,uBACZ,SACA,SACA,QACA,QACA,OACgB;AAChB,UAAM,QAAQ,aAAa,SAAS;AAAA,MACnC,MAAM;AAAA,MACN;AAAA,MACA;AAAA,IACD,CAAC;AACD,UAAM,QAAQ,SAAS,SAAS,OAAO,IAAI;AAAA,EAC5C;AACD;",
+  "names": []
+}

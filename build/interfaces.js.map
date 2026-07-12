@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../src/interfaces.ts"],
+  "sourcesContent": ["import { IConnection, Products } from \"klf-200-api\";\n\nexport interface HasConnectionInterface {\n\treadonly Connection?: IConnection;\n}\n\nexport interface HasProductsInterface {\n\treadonly Products?: Products;\n}\n"],
+  "mappings": ";;;;;;;;;;;;;;AAAA;AAAA;",
+  "names": []
+}
