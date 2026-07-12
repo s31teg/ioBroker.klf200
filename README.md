@@ -1,3 +1,23 @@
+> ## ⚠️ Temporary community fix — expired KLF‑200 certificate (2026‑07‑12)
+>
+> **This is a fork of [MiSchroe/ioBroker.klf200](https://github.com/MiSchroe/ioBroker.klf200) — not the official adapter.**
+>
+> On **2026‑07‑12 09:38 GMT** the shared, hard‑coded VELUX TLS certificate that *every* KLF‑200 presents (`O=VELUX A/S`, SHA‑1 fingerprint `02:8C:23:A0:89:2B:62:98:C4:99:00:5B:D2:E7:2E:0A:70:3D:71:6A`, issued 2018‑04‑25 with an 8‑year lifetime) **expired**. Since then the official adapter can no longer log in and fails with `certificate has expired` (`CERT_HAS_EXPIRED`). This affects **all** KLF‑200 devices at once.
+>
+> This build = the **official adapter v1.3.5** with a patched `klf-200-api` **5.0.2** that accepts the certificate **only when it is expired _and_ its fingerprint matches the pinned VELUX certificate**. Every other certificate error is still rejected, so fingerprint pinning remains the security check.
+>
+> ### Install (run inside the ioBroker container)
+> ```bash
+> cd /opt/iobroker
+> npm install "github:s31teg/ioBroker.klf200#v1.3.5-certfix"
+> iobroker upload klf200 && iobroker restart klf200.0
+> ```
+>
+> ### This is temporary
+> The proper fix is upstream in **[klf‑200‑api PR #255](https://github.com/MiSchroe/klf-200-api/pull/255)**. Once MiSchroe merges it and releases an updated adapter, **switch back to the official `iobroker.klf200`** (Admin → Adapters → reinstall from npm). Licensed MIT, same as upstream.
+
+---
+
 ![Logo](admin/klf200.png)
 
 # ioBroker.klf200
